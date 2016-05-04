@@ -15,6 +15,27 @@ To
     Type: "plugin.Type"
 ```
 
+### Plural form and case sensitivity
+In previous versions fields did not follow a rule when to use plural or singular.
+In 0.5.0 plural means "one or more values" while singular means "only one value".
+In addition to that all names are now case insensitive.  
+From
+```YAML
+- "plugin.Type":
+    ID: "pluginId"
+    Filter: "foo"
+    Formatter: "bar"
+    Streams: "foobar"
+```
+To
+```YAML
+"pluginId":
+    type: "plugin.Type"
+    filters: "foo"
+    formatters: "bar"
+    streams: "foobar"
+```
+
 ### Plugin fields
 In earlier versions chaining formatters was done by nesting them via options.
 This was confusing as the order was "upside down". In addition to that you could use every formatter only once.

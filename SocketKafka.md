@@ -11,6 +11,7 @@ This example also allows shows how to apply rate limiting per topic.
 - "consumer.Socket":
     Stream: "raw"
     Address: "unix:///tmp/kafka.socket"
+    Permissions: "0777"
 
 # Stream "raw" to stream "<topic>" conversion
 # Decoding of <message_base64> to <message>

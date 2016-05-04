@@ -103,6 +103,51 @@ These options have now been grouped.
 The plugin system has been refactored to make plugins more consistent and to reduce the amount of work required to write a new plugin. This change introduced new subclasses and changed some of the basic interfaces.  
 The shutdown process has been revamped to give plugins a better chance to cleanly shut down and to get rid of all their messages without the system having to care about stream loops.
 
+### Removal of gollum/shared
+All types from the `github.com/trivago/gollum/shared` package have been moved to the new `github.com/trivago/tgo` package and subpackages. This allows us to re-use these types in other projects more easily and introduces a better structure.
+This package is meant to be an extension to the Golang standard library and follows a "t-prefix" naming convention.
+Everything that you would expect in e.g. the `sync` package will be placed in `tgo/tsync`.
+
+**From**
+´´´Golang
+c := shared.MaxI(a,b)
+spin := shared.NewSpinner(shared.SpinPriorityLow)
+```
+**To**
+´´´Golang
+c := tmath.MaxI(a,b)
+spin := tsync.NewSpinner(tsync.SpinPriorityLow)
+```
+
+### Base classes
+In version 0.4.x and earlier not all plugins had a base class. In 0.5.0 all plugins have base classes and existing base classes have been renamed.
+
+**renamed**  
+```
+core.ConsumerBase -> core.SimpleConsumer  
+core.ProducerBase -> core.BufferedProducer  
+core.StreamBase   -> core.SimpleStream
+```
+**new**
+```
+core.SimpleFilter       Filter base class
+core.SimpleFormatter    Formatter base class
+core.SimpleProducer     Producer without a channel
+```
+
+### Logging
+Version 0.5.0 introduces scoped logging to make it clearer which plugin actually produced a log message.
+As of this every plugin has a "Log" member in its base class.
+
+**From**
+```Go
+Log.Error.Print("MyPlugin: Something's wrong")
+```
+**To**
+```Go
+plugin.Log.Error.Print("Something's wrong")
+```
+
 ### Configure
 Error handling has been improved so that a plugin automatically reacts on missing or invalid values.
 Errors are now collected in a stack and returned as a whole at the end of the function.

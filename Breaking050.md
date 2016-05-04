@@ -1,6 +1,8 @@
 # Breaking changes for 0.5.0
 
 ## Configuration
+The goal of this breaking change was to make Gollum configuration files easier to maintain and easier to merge.
+In addition to that several quirks and inconsistencies have been resolved.
 
 ### Plugin header
 This change allows configs to be easier to merge which is requirement for future features.  

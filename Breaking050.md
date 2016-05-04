@@ -1,3 +1,39 @@
 # Breaking changes for 0.5.0
 
-TBD
+## Configuration
+
+### Plugin header
+This change allows configs to be easier to merge which is requirement for future features.  
+From
+```YAML
+- "plugin.Type":
+    ID: "pluginId"
+```
+To
+```YAML
+"pluginId":
+    Type: "plugin.Type"
+```
+
+### Plugin fields
+In earlier versions chaining formatters was done by nesting them via options.
+This was confusing as the order was "upside down". In addition to that you could use every formatter only once.
+This changes introduces a more natural order and allows formatters to be reused as often as necessary.
+It also makes format.Forward obsolete. The same change applies to Filter.  
+From
+```YAML
+- "plugin.Type":
+    ID: "pluginId"
+    Formatter: "format.SECOND"
+    SECONDOption: "foobar"
+    FIRSTFormatter: "format.FIRST"
+```
+To
+```YAML
+"pluginId":
+    Type: "plugin.Type"
+    Formatters: 
+        - "format.FIRST"
+        - "format.SECOND"
+            Option: "foobar"
+```

@@ -4,6 +4,7 @@
 
 ### Plugin header
 This change allows configs to be easier to merge which is requirement for future features.  
+As of this change a new, mandatory field "Type" has been added.  
 From
 ```YAML
 - "plugin.Type":

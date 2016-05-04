@@ -65,7 +65,7 @@ It also makes format.Forward obsolete. The same change applies to Filter.
     ID: "pluginId"
     Formatter: "format.SECOND"
     SECONDOption: "foobar"
-    FIRSTFormatter: "format.FIRST"
+    SECONDFormatter: "format.FIRST"
 ```
 **To**
 ```YAML

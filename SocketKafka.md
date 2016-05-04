@@ -6,7 +6,7 @@ This example creates a unix domain socket /tmp/kafka.socket that accepts the fol
 The message will be base64 decoded and written to the topic mentioned at the start of the message.
 This example also allows shows how to apply rate limiting per topic. 
 
-```
+```YAML
 # Socket accepts <topic>:<message_base64>
 - "consumer.Socket":
     Stream: "raw"

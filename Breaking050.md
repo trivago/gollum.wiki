@@ -23,17 +23,29 @@ From
 ```YAML
 - "plugin.Type":
     ID: "pluginId"
-    Filter: "foo"
-    Formatter: "bar"
-    Streams: "foobar"
+    Filter: 
+        - "foo"
+        - "bar"
+    Formatter:
+        - "foo"
+        - "bar"
+    Streams:
+        - "foo"
+        - "bar"
 ```
 To
 ```YAML
 "pluginId":
     type: "plugin.Type"
-    filters: "foo"
-    formatters: "bar"
-    streams: "foobar"
+    filters:
+        - "foo"
+        - "bar"
+    formatters:
+        - "foo"
+        - "bar"
+    streams:
+        - "foo"
+        - "bar"
 ```
 
 ### Plugin fields

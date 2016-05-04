@@ -71,3 +71,24 @@ To
         - "format.SECOND"
             Option: "foobar"
 ```
+
+### Nested options
+Some plugins had a set of options starting with the same prefix (e.g. file.Producer).
+These options have now been grouped.  
+From
+```YAML
+- "plugin.Type":
+    ID: "pluginId"
+    RotateAfterHours: 10
+    RotateSizeMB: 1024
+    RotateAt: "00:00"
+```
+To
+```YAML
+"pluginId":
+    Type: "plugin.Type"
+    Rotate: 
+        AfterHours: 10
+        SizeMB: 1024
+        At: "00:00"
+```

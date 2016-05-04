@@ -109,12 +109,12 @@ This package is meant to be an extension to the Golang standard library and foll
 Everything that you would expect in e.g. the `sync` package will be placed in `tgo/tsync`.
 
 **From**
-´´´Golang
+```Golang
 c := shared.MaxI(a,b)
 spin := shared.NewSpinner(shared.SpinPriorityLow)
 ```
 **To**
-´´´Golang
+```Golang
 c := tmath.MaxI(a,b)
 spin := tsync.NewSpinner(tsync.SpinPriorityLow)
 ```

@@ -102,6 +102,24 @@ These options have now been grouped.
 The plugin system has been refactored to make plugins more consistent and to reduce the amount of work required to write a new plugin. This change introduced new subclasses and changed some of the basic interfaces.  
 The shutdown process has been revamped to give plugins a better chance to cleanly shut down and to get rid of all their messages without the system having to care about stream loops.
 
+### Renaming of streams
+A "stream" in 0.4.x has a double meaning. It denotes a stream of data, as well as a type of plugin that is used to route messages from one stream to another or simply to configure a certain stream of data in terms of formatting.  
+To make it easier to talk about these to things the routing/configuring part (the plugins) are renamed to "router".
+
+**From**
+```YAML
+- "stream.Broadcast":
+    ID: "Splitter"
+    Stream: "foo"
+```
+
+**To**
+```YAML
+"Splitter":
+    Type: "router.Broadcast"
+    Stream: "foo"
+```
+
 ### Removal of gollum/shared
 All types from the `github.com/trivago/gollum/shared` package have been moved to the new `github.com/trivago/tgo` package and subpackages. This allows us to re-use these types in other projects more easily and introduces a better structure.
 This package is meant to be an extension to the Golang standard library and follows a "t-prefix" naming convention.
@@ -125,7 +143,7 @@ In version 0.4.x and earlier not all plugins had a base class. In 0.5.0 all plug
 ```
 core.ConsumerBase -> core.SimpleConsumer  
 core.ProducerBase -> core.BufferedProducer  
-core.StreamBase   -> core.SimpleStream
+core.StreamBase   -> core.SimpleRouter
 ```
 **new**
 ```

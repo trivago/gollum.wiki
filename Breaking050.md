@@ -28,12 +28,9 @@ In addition to that all names are now case insensitive.
 ```YAML
 - "plugin.Type":
     ID: "pluginId"
-    Filter: 
-        - "foo"
-        - "bar"
-    Formatter:
-        - "foo"
-        - "bar"
+    Category: 
+        - "Foo"
+        - "Bar"
     Streams:
         - "foo"
         - "bar"
@@ -42,12 +39,9 @@ In addition to that all names are now case insensitive.
 ```YAML
 "pluginId":
     type: "plugin.Type"
-    filters:
-        - "foo"
-        - "bar"
-    formatters:
-        - "foo"
-        - "bar"
+    categories:
+        - "Foo"
+        - "Bar"
     streams:
         - "foo"
         - "bar"
@@ -57,12 +51,15 @@ In addition to that all names are now case insensitive.
 In earlier versions chaining formatters was done by nesting them via options.
 This was confusing as the order was "upside down". In addition to that you could use every formatter only once.
 This changes introduces a more natural order and allows formatters to be reused as often as necessary.
-It also makes format.Forward obsolete. The same change applies to Filter.
+It also makes format.Forward obsolete.  
+In addition to that, filter and formatters have been merged into "modulators". This fixes the problem of applying filters before or after formatters that was previously fixed by adding e.g. a "FilterAfterFormat" field.
 
 **From**
 ```YAML
 - "plugin.Type":
     ID: "pluginId"
+    Filter: "filter.Before"
+    FilterAfterFormat: "filter.After"
     Formatter: "format.SECOND"
     SECONDOption: "foobar"
     SECONDFormatter: "format.FIRST"
@@ -71,10 +68,12 @@ It also makes format.Forward obsolete. The same change applies to Filter.
 ```YAML
 "pluginId":
     Type: "plugin.Type"
-    Formatters: 
+    Modulators:
+        - "filter.Before"
         - "format.FIRST"
         - "format.SECOND"
             Option: "foobar"
+        - "filter.After"
 ```
 
 ### Nested options

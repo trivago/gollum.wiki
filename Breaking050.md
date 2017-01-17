@@ -152,7 +152,7 @@ core.SimpleFormatter    Formatter base class
 core.SimpleProducer     Producer without a channel
 ```
 
-### Logging
+### Metrics
 Metrics have been moved from gollum/shared to the tgo package. As of this `shared.Metric.*` has to be replaced by `tgo.Metric.*` and the package "github.com/trivago/tgo" has to be imported instead of ""github.com/trivago/gollum/shared".
 
 ### Logging

@@ -153,6 +153,9 @@ core.SimpleProducer     Producer without a channel
 ```
 
 ### Logging
+Metrics have been moved from gollum/shared to the tgo package. As of this `shared.Metric.*` has to be replaced by `tgo.Metric.*` and the package "github.com/trivago/tgo" has to be imported instead of ""github.com/trivago/gollum/shared".
+
+### Logging
 Version 0.5.0 introduces scoped logging to make it clearer which plugin actually produced a log message.
 As of this every plugin has a "Log" member in its base class.
 

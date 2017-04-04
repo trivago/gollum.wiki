@@ -1,5 +1,7 @@
 # Breaking changes for 0.5.0
 
+This document reflects the current development status and _will_ change until 0.5.0 is reaching a release candidate status.
+
 ## Configuration
 The goal of this breaking change was to make Gollum configuration files easier to maintain and easier to merge.
 In addition to that several quirks and inconsistencies have been resolved.

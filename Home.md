@@ -1,4 +1,4 @@
-![Gollum](https://raw.githubusercontent.com/trivago/gollum/master/docs/gollum.png)
+![Gollum](https://raw.githubusercontent.com/trivago/gollum/master/docs/src/gollum.png)
 ## Breaking changes
 This section covers breaking changes between versions.
 It shows you how to transform your configuration files and how to change your code to compile with the new version.
@@ -8,4 +8,9 @@ It shows you how to transform your configuration files and how to change your co
 ## Cookbooks
 This section shows examples of possible Gollum configurations.
 
-[Socket to Kafka](SocketKafka)
+* [Socket to Kafka](SocketKafka)
+
+### Develop / Testing
+Here some more examples for develop and testing use cases.
+
+* [Kafka roundtrip](KafkaRoundtrip)

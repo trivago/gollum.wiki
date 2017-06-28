@@ -8,7 +8,7 @@ It shows you how to transform your configuration files and how to change your co
 ## Cookbooks
 This section shows examples of possible Gollum configurations.
 
-* [Socket to Kafka](SocketKafka)
+* [Socket to Kafka](Socket-to-Kafka)
 
 ### Develop / Testing
 Here some more examples for develop and testing use cases.

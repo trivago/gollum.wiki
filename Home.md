@@ -14,3 +14,4 @@ This section shows examples of possible Gollum configurations.
 Here some more examples for develop and testing use cases.
 
 * [Kafka roundtrip](KafkaRoundtrip)
+* [Write to ElasticSearch](Write-to-ElasticSearch)

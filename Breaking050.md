@@ -49,12 +49,12 @@ In addition to that all names are now case insensitive.
         - "bar"
 ```
 
-### Plugin fields
+### Formatters and filters are now modulators
 In earlier versions chaining formatters was done by nesting them via options.
 This was confusing as the order was "upside down". In addition to that you could use every formatter only once.
-This changes introduces a more natural order and allows formatters to be reused as often as necessary.
-It also makes format.Forward obsolete.  
-In addition to that, filter and formatters have been merged into "modulators". This fixes the problem of applying filters before or after formatters that was previously fixed by adding e.g. a "FilterAfterFormat" field.
+The new modulator concept introduces a more natural order and allows formatters to be reused as often as necessary.
+In addition to that, filter and formatters have been merged into the same list.
+This fixes the problem of applying filters before or after formatters that was previously fixed by adding e.g. a "FilterAfterFormat" field.
 
 **From**
 ```YAML
@@ -149,9 +149,14 @@ core.StreamBase   -> core.SimpleRouter
 ```
 **new**
 ```
+core.SimpleConsumer     Consumer base class
 core.SimpleFilter       Filter base class
 core.SimpleFormatter    Formatter base class
-core.SimpleProducer     Producer without a channel
+core.SimpleProducer     Producer base class
+core.SimpleRouter       Router base class
+core.DirectProducer     A producer that directly accepts messages without buffering
+core.BufferedProducer   A producer that reads messages from a channel
+core.BatchedProducer    A producer that collects messages and processes them in a batch
 ```
 
 ### Metrics
@@ -159,44 +164,76 @@ Metrics have been moved from gollum/shared to the tgo package. As of this `share
 Please note that "per second" metrics can now be added without additional overhead by using `tgo.Metric.NewRate(metricName, rateMetricName, time.Second, 10, 3, true)`. All custom "per second" metrics should be replaced with this function.
 
 ### Logging
-Version 0.5.0 introduces scoped logging to make it clearer which plugin actually produced a log message.
-As of this every plugin has a "Log" member in its base class.
+Version 0.5.0 introduces logrus based scoped logging to give error messages a clearer context.
+As of this every plugin has a "Logger" member in its base class.
 
 **From**
 ```Go
-Log.Error.Print("MyPlugin: Something's wrong")
+Log.Error.Print("MyPlugin: Something's wrong", err)
 ```
 **To**
 ```Go
-plugin.Log.Error.Print("Something's wrong")
+plugin.Logger.WithError(err).Error("Something's wrong")
 ```
 
 ### Configure
 Error handling has been improved so that a plugin automatically reacts on missing or invalid values.
-Errors are now collected in a stack and returned as a whole at the end of the function.
+Errors are now collected in a stack attached to the config reader and processed as a batch after configure returns.
+In addition to that, simple types can now be configured using struct tags.
 
 **From**
 ```Go
-func (cons *Socket) Configure(conf core.PluginConfig) error {
-	err := cons.ConsumerBase.Configure(conf)
-	if err != nil {
-		return err
+type Console struct {
+	core.ConsumerBase
+	autoExit bool
+	pipeName string
+	pipePerm uint32
+	pipe     *os.File
+}
+
+func (cons *Console) Configure(conf core.PluginConfig) error {
+	cons.autoexit = conf.GetBool("ExitOnEOF", true)
+	inputConsole := conf.GetString("Console", "stdin")
+
+	switch strings.ToLower(inputConsole) {
+	case "stdin":
+		cons.pipe = os.Stdin
+		cons.pipeName = "stdin"
+	case "stdin":
+		return fmt.Errorf("Cannot read from stderr")
+	default:
+		cons.pipe = nil
+		cons.pipeName = inputConsole
+
+		if perm, err := strconv.ParseInt(conf.GetString("Permissions", "0664"), 8, 32); err != nil {
+			Log.Error.Printf("Error parsing named pipe permissions: %s", err)
+		} else {
+			cons.pipePerm = uint32(perm)
+		}
 	}
 
-	flags, err := strconv.ParseInt(conf.GetString("Permissions", "0770"), 8, 32)
-	cons.fileFlags = os.FileMode(flags)
-	if err != nil {
-		return err
-	}
-	return nil
+	return cons.ConsumerBase.Configure(conf)
 }
 ```
 **To**
 ```Go
-func (cons *Socket) Configure(conf core.PluginConfigReader) error {
-	cons.SimpleConsumer.Configure(conf)
-	flags, err := strconv.ParseInt(conf.GetString("Permissions", "0770"), 8, 32)
-	conf.Errors.Push(err)
-	return conf.Errors.OrNil()
+type Console struct {
+	core.SimpleConsumer
+	autoExit            bool   `config:"ExitOnEOF" default:"true"`
+	pipeName            string `config:"Pipe" default:"stdin"`
+	pipePerm            uint32 `config:"Permissions" default:"0644"`
+	pipe                *os.File
+}
+
+func (cons *Console) Configure(conf core.PluginConfigReader) {
+	switch strings.ToLower(cons.pipeName) {
+	case "stdin":
+		cons.pipe = os.Stdin
+		cons.pipeName = "stdin"
+	case "stderr":
+		conf.Errors.Pushf("Cannot read from stderr")
+	default:
+		cons.pipe = nil
+	}
 }
 ```
